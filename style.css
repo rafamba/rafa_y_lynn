@@ -1,0 +1,149 @@
+/* ===== ESTILOS GENERALES ===== */
+body {
+  margin: 0;
+  font-family: 'Times New Roman', Times, serif, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  color: white;
+}
+
+/* Paleta: negro, morado, azul, blanco */
+:root {
+  --negro: #0a0a0a;
+  --morado: #5a189a;
+  --azul: #1e3a8a;
+  --blanco: #ffffff;
+}
+
+/* Portada */
+.hero {
+  background: linear-gradient(160deg, var(--negro), var(--morado), var(--azul));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2.5em;
+  margin-bottom: 0.3em;
+  color: var(--blanco);
+}
+
+.subtitle {
+  font-size: 1.5em;
+  margin: 0.2em 0;
+  color: var(--blanco);
+}
+
+.lead {
+  font-size: 1.1em;
+  margin-bottom: 1em;
+  color: var(--blanco);
+}
+
+.cta {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--negro);
+  color: var(--blanco);
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.cta:hover {
+  background: var(--azul);
+}
+
+/* Página del regalo */
+.gift {
+  background: linear-gradient(180deg, var(--negro), var(--morado), var(--azul));
+  padding: 20px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+
+.card {
+  margin: 20px auto;
+  max-width: 300px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.4);
+  overflow: hidden;
+}
+
+.card video {
+  width: 100%;
+  aspect-ratio: 9/16;
+  border-bottom: 2px solid var(--morado);
+}
+
+.card figcaption {
+  padding: 12px;
+  font-weight: bold;
+  color: var(--blanco);
+}
+
+/* Botón de audio */
+.btn {
+  padding: 10px 20px;
+  font-size: 1em;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background: var(--morado);
+  color: var(--blanco);
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: var(--azul);
+}
+
+/* ===== PÉTALOS EN PORTADA ===== */
+.petals span {
+  position: fixed;
+  top: -10px;
+  background: var(--blanco);
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: fall 8s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to   { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ===== LLUVIA DE FLORES EN REGALO ===== */
+.rain::before {
+  content:"";
+  position:absolute;
+  left:0; top:-10%;
+  width:100%; height:120%;
+  background-image: url('flores.png'); /* opcional PNG de flor pequeña */
+  background-size: 60px;
+  background-repeat: repeat;
+  animation: rain 14s linear infinite;
+  opacity:.25;
+  filter: drop-shadow(0 0 6px var(--morado));
+}
+
+@keyframes rain {
+  from { transform: translateY(-10%); }
+  to   { transform: translateY(10%); }
+}
